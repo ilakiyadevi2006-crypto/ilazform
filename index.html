@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.form-container{
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* STEP CONTROLLERS */
+.step-control{ display:none; }
+
+/* STEP PANELS */
+.step-panel{ display:none; }
+
+#step-control-1:checked ~ .steps .step-panel-1,
+#step-control-2:checked ~ .steps .step-panel-2,
+#step-control-3:checked ~ .steps .step-panel-3{
+    display:block;
+}
+
+/* FORM STYLES */
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:10px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+}
+
+.radio-group, .checkbox-group{
+    display:flex;
+    gap:15px;
+    margin-top:5px;
+}
+
+.buttons{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.btn{
+    background:#007bff;
+    color:white;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    text-align:center;
+    border:none;
+}
+
+.submit{ background:#28a745; }
+
+/* =========================
+   FILE UPLOAD + / -
+========================= */
+.file-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:5px;
+}
+
+.file-row input[type="file"]{
+    flex:1;
+}
+
+.icon-btn{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    font-size:18px;
+    border:none;
+    color:#fff;
+    cursor:pointer;
+}
+
+.add{ background:#28a745; }
+.remove{ background:#dc3545; }
+</style>
+</head>
+
+<body>
+
+<div class="form-container">
+<h2 style="text-align:center;">Student Registration Form</h2>
+
+<form onsubmit="alert('Submitted Successfully!')">
+
+<!-- STEP CONTROLLERS -->
+<input type="radio" name="formStep" id="step-control-1" class="step-control" checked>
+<input type="radio" name="formStep" id="step-control-2" class="step-control">
+<input type="radio" name="formStep" id="step-control-3" class="step-control">
+
+<div class="steps">
+
+<!-- STEP 1 -->
+<div class="step-panel step-panel-1">
+<h3>Personal Details</h3>
+
+<label>Student Name</label>
+<input type="text" name="name" required>
+
+<label>Date of Birth</label>
+<input type="date" name="dob" required>
+
+<label>Gender</label>
+<div class="radio-group">
+<label><input type="radio" name="gender" required> Male</label>
+<label><input type="radio" name="gender"> Female</label>
+</div>
+
+<label>Nationality</label>
+<input type="text" name="nationality">
+
+<div class="buttons">
+<span></span>
+<label for="step-control-2" class="btn">Next</label>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step-panel step-panel-2">
+<h3>Academic Details</h3>
+
+<label>Course</label>
+<select name="course" required>
+<option value="">Select Course</option>
+<option>Diploma</option>
+<option>UG</option>
+<option>PG</option>
+</select>
+
+<label>Department</label>
+<select name="department">
+<option>Computer Science</option>
+<option>Mechanical</option>
+<option>Electrical</option>
+<option>Civil</option>
+</select>
+
+<label>Year of Study</label>
+<input type="number" name="year" min="1" max="5">
+
+<label>Skills</label>
+<div class="checkbox-group">
+<label><input type="checkbox" value="C"> C</label>
+<label><input type="checkbox" value="Java"> Java</label>
+<label><input type="checkbox" value="Python"> Python</label>
+</div>
+
+<div class="buttons">
+<label for="step-control-1" class="btn">Previous</label>
+<label for="step-control-3" class="btn">Next</label>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step-panel step-panel-3">
+<h3>Contact & Login Details</h3>
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Mobile Number</label>
+<input type="tel" name="mobile" required>
+
+<label>Address</label>
+<textarea name="address" rows="3"></textarea>
+
+<!-- ✅ DYNAMIC FILE UPLOAD -->
+<label>Upload Photo</label>
+<div id="fileContainer">
+    <div class="file-row">
+        <input type="file" name="photo[]">
+        <button type="button" class="icon-btn add" onclick="addFile()">+</button>
+    </div>
+</div>
+
+<label>Password</label>
+<input type="password" name="password" required>
+
+<div class="buttons">
+<label for="step-control-2" class="btn">Previous</label>
+<button type="submit" class="btn submit">Submit</button>
+</div>
+</div>
+
+</div>
+</form>
+</div>
+
+<script>
+function addFile(){
+    const container = document.getElementById("fileContainer");
+
+    const div = document.createElement("div");
+    div.className = "file-row";
+
+    div.innerHTML = `
+        <input type="file" name="photo[]">
+        <button type="button" class="icon-btn remove" onclick="removeFile(this)">−</button>
+    `;
+
+    container.appendChild(div);
+}
+
+function removeFile(btn){
+    btn.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
